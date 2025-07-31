@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Pagination } from "../../../components/Pagination";
 import type { Birth } from "../../../types/api.types";
 import { fetchBirthsList } from "../birthsListApi";
-import type { PaginationType } from "../../../types/types";
+import type { PaginationType } from "../../../components/pagination.types";
 
 export const BirthsListPage = () => {
     const [pagination, setPagination] = useState<PaginationType>({

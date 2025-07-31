@@ -1,4 +1,4 @@
-import type { Birth } from "../../types/api.types";
+import type { Birth } from "../../../types/api.types";
 
 export const fetchBirthsList = () =>
     fetch(

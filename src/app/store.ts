@@ -1,21 +1,26 @@
-import { configureStore, type Action, type ThunkAction } from "@reduxjs/toolkit";
-
+import {
+    configureStore,
+    type Action,
+    type ThunkAction,
+} from "@reduxjs/toolkit";
+import birthsListReducer from "../features/birthsList/components/birthsListSlice";
 
 export const store = configureStore({
     reducer: {
-
-    }
-})
+        birthsList: birthsListReducer,
+    },
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
+});
 
 // Infer the type of `store`
-export type AppStore = typeof store
-export type RootState = ReturnType<AppStore["getState"]>
+export type AppStore = typeof store;
+export type RootState = ReturnType<AppStore["getState"]>;
 // Infer the `AppDispatch` type from the store itself
-export type AppDispatch = AppStore["dispatch"]
+export type AppDispatch = AppStore["dispatch"];
 // Define a reusable type describing thunk functions
 export type AppThunk<ThunkReturnType = void> = ThunkAction<
-  ThunkReturnType,
-  RootState,
-  unknown,
-  Action
->
+    ThunkReturnType,
+    RootState,
+    unknown,
+    Action
+>;

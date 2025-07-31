@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Pagination } from "../../../components/Pagination";
-import type { Birth } from "../../../types/api.types";
-import { fetchBirthsList } from "../birthsListApi";
+import { fetchBirthsList } from "../components/birthsListApi";
 import type { PaginationType } from "../../../components/pagination.types";
 import type { Sorter } from "../../../components/sorter.types";
+import { useAppDispatch, useAppSelector } from "../../../app/hooks";
+import { selectBirthsList, setBirthsList } from "../components/birthsListSlice";
 
 export const BirthsListPage = () => {
     const [pagination, setPagination] = useState<PaginationType>({
@@ -16,12 +17,13 @@ export const BirthsListPage = () => {
         sortBy: "year",
         sortOrder: "asc",
     });
-    const [births, setBirths] = useState<Birth[] | []>([]); //Šo uz global store
+    const dispatch = useAppDispatch();
+    const births = useAppSelector(selectBirthsList);
 
     const fetchListHandler = () => {
         fetchBirthsList()
             .then((data) => {
-                setBirths(data);
+                dispatch(setBirthsList(data));
                 setPagination((prev) => ({
                     ...prev,
                     currentPage: 1,
@@ -33,6 +35,11 @@ export const BirthsListPage = () => {
                 console.error("Failed to fetch births list:", error);
             });
     };
+
+    useEffect(() => {
+        console.log(births);
+    }, [births]);
+
     return (
         <>
             <button

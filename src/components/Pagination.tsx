@@ -1,0 +1,38 @@
+interface PaginationProps {
+    currentPage: number;
+    onPageChange: (page: number) => void;
+    offset: number;
+    maxItems: number;
+    totalItems: number;
+};
+
+export const Pagination = ({...props}: PaginationProps) => {
+    const { currentPage, onPageChange, offset, maxItems, totalItems } = props;
+
+    const totalPages = Math.ceil(totalItems / maxItems);
+    const startItem = offset + 1;
+    const endItem = Math.min(offset + maxItems, totalItems);
+
+    return (
+        <div className="pagination">
+            <span>
+                Showing {startItem} to {endItem} of {totalItems} items
+            </span>
+            <div className="pagination-controls">
+                <button
+                    disabled={currentPage === 1}
+                    onClick={() => onPageChange(currentPage - 1)}
+                >
+                    Previous
+                </button>
+                <span>Page {currentPage} of {totalPages}</span>
+                <button
+                    disabled={currentPage === totalPages}
+                    onClick={() => onPageChange(currentPage + 1)}
+                >
+                    Next
+                </button>
+            </div>
+        </div>
+    );
+}

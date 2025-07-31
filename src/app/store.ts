@@ -4,12 +4,14 @@ import {
     type ThunkAction,
 } from "@reduxjs/toolkit";
 import birthsListReducer from "../features/birthsList/components/birthsListSlice";
+import { api } from "../app/api";
 
 export const store = configureStore({
     reducer: {
         birthsList: birthsListReducer,
+        [api.reducerPath]: api.reducer,
     },
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware(),
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(api.middleware),
 });
 
 // Infer the type of `store`

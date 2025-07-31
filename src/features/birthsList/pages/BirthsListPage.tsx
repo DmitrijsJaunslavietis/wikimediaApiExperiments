@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { Pagination } from "../../../components/Pagination";
-import { fetchBirthsList } from "../components/birthsListApi";
 import type { PaginationType } from "../../../components/pagination.types";
 import type { Sorter } from "../../../components/sorter.types";
 import { useAppDispatch, useAppSelector } from "../../../app/hooks";
 import { selectBirthsList, setBirthsList } from "../components/birthsListSlice";
+import { useLazyFetchBirthsListQuery } from "../../../app/api";
+import dayjs from "dayjs";
 
 export const BirthsListPage = () => {
+    const [fetchBirthsList, { data, isFetching, isError }] =
+        useLazyFetchBirthsListQuery();
     const [pagination, setPagination] = useState<PaginationType>({
         currentPage: 1,
         offset: 0,
@@ -21,24 +24,29 @@ export const BirthsListPage = () => {
     const births = useAppSelector(selectBirthsList);
 
     const fetchListHandler = () => {
-        fetchBirthsList()
-            .then((data) => {
-                dispatch(setBirthsList(data));
-                setPagination((prev) => ({
-                    ...prev,
-                    currentPage: 1,
-                    offset: 0,
-                    totalItems: data.length,
-                }));
-            })
-            .catch((error) => {
-                console.error("Failed to fetch births list:", error);
-            });
+        const month = dayjs().format("MM");
+        const day = dayjs().format("DD");
+        fetchBirthsList({ month, day }, true);
     };
 
     useEffect(() => {
-        console.log(births);
-    }, [births]);
+        if (!data) return;
+        if (data.length === 0) return;
+        dispatch(setBirthsList(data));
+        setPagination((prev) => ({
+            ...prev,
+            currentPage: 1,
+            offset: 0,
+            totalItems: data.length,
+        }));
+    }, [data, dispatch]);
+
+    if (isFetching) {
+        return <div>Loading...</div>;
+    }
+    if (isError) {
+        return <div>Error fetching data <button onClick={fetchListHandler}>Retry</button></div>;
+    }
 
     return (
         <>

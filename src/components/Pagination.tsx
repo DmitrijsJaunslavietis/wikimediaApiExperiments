@@ -4,9 +4,9 @@ interface PaginationProps {
     offset: number;
     maxItems: number;
     totalItems: number;
-};
+}
 
-export const Pagination = ({...props}: PaginationProps) => {
+export const Pagination = ({ ...props }: PaginationProps) => {
     const { currentPage, onPageChange, offset, maxItems, totalItems } = props;
 
     const totalPages = Math.ceil(totalItems / maxItems);
@@ -25,7 +25,9 @@ export const Pagination = ({...props}: PaginationProps) => {
                 >
                     Previous
                 </button>
-                <span>Page {currentPage} of {totalPages}</span>
+                <span>
+                    Page {currentPage} of {totalPages}
+                </span>
                 <button
                     disabled={currentPage === totalPages}
                     onClick={() => onPageChange(currentPage + 1)}
@@ -35,4 +37,4 @@ export const Pagination = ({...props}: PaginationProps) => {
             </div>
         </div>
     );
-}
+};

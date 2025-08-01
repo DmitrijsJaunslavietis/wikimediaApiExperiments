@@ -10,19 +10,19 @@ const baseQuery = fetchBaseQuery({
 export const api = createApi({
     reducerPath: "api",
     baseQuery: baseQuery,
-    endpoints: (build) => ({
+    endpoints: build => ({
         fetchBirthsList: build.query<Birth[], { month: string; day: string }>({
             query: ({ month, day }) => ({
                 url: `en/onthisday/births/${month}/${day}`,
                 method: "GET",
             }),
             transformResponse: (response: { births: Birth[] }) => {
-                return response.births.map((birth) => ({
+                return response.births.map(birth => ({
                     text: birth.text,
                     year: birth.year,
                 }));
             },
-            transformErrorResponse: () => ([])
+            transformErrorResponse: () => [],
         }),
     }),
 });

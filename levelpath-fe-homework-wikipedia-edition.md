@@ -28,6 +28,6 @@ Implement a list of today's birthdays using Wikipedia "On this day" API: https:/
 - Attach bundle file to email and send as a reply to initial homework email
 - We will then extract it using `git clone lp-fe-homework.bundle` on our side
 
-
 ---
+
 version: 2025-05-19

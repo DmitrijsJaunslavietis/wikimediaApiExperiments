@@ -11,7 +11,8 @@ export const store = configureStore({
         birthsList: birthsListReducer,
         [api.reducerPath]: api.reducer,
     },
-    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(api.middleware),
+    middleware: getDefaultMiddleware =>
+        getDefaultMiddleware().concat(api.middleware),
 });
 
 // Infer the type of `store`

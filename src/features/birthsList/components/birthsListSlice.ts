@@ -4,7 +4,7 @@ import type { RootState } from "../../../app/store";
 
 export interface BirthsListState {
     births: Birth[];
-} 
+}
 
 const initialState: BirthsListState = {
     births: [],

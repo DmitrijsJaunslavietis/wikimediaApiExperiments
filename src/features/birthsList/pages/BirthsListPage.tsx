@@ -33,7 +33,7 @@ export const BirthsListPage = () => {
         if (!data) return;
         if (data.length === 0) return;
         dispatch(setBirthsList(data));
-        setPagination((prev) => ({
+        setPagination(prev => ({
             ...prev,
             currentPage: 1,
             offset: 0,
@@ -45,19 +45,24 @@ export const BirthsListPage = () => {
         return <div>Loading...</div>;
     }
     if (isError) {
-        return <div>Error fetching data <button onClick={fetchListHandler}>Retry</button></div>;
+        return (
+            <div>
+                Error fetching data{" "}
+                <button onClick={fetchListHandler}>Retry</button>
+            </div>
+        );
     }
 
     return (
         <>
             <button
                 onClick={() => {
-                    setPagination((prev) => ({
+                    setPagination(prev => ({
                         ...prev,
                         currentPage: 1,
                         offset: 0,
                     }));
-                    setSorter((prev) => ({
+                    setSorter(prev => ({
                         ...prev,
                         sortOrder: prev.sortOrder === "asc" ? "desc" : "asc",
                     }));
@@ -68,7 +73,7 @@ export const BirthsListPage = () => {
             </button>
             <button onClick={fetchListHandler}>Fetch born today list</button>
             {births
-                .filter((item) => item.year > 0)
+                .filter(item => item.year > 0)
                 .sort((a, b) => {
                     if (sorter.sortBy === "year") {
                         return sorter.sortOrder === "asc"
@@ -81,7 +86,7 @@ export const BirthsListPage = () => {
                     pagination.offset,
                     pagination.offset + pagination.maxItems
                 )
-                .map((item) => (
+                .map(item => (
                     <div key={item.text}>
                         <h3>
                             {item.text} {item.year}
@@ -90,8 +95,8 @@ export const BirthsListPage = () => {
                 ))}
             <Pagination
                 currentPage={pagination.currentPage}
-                onPageChange={(page) =>
-                    setPagination((prev) => ({
+                onPageChange={page =>
+                    setPagination(prev => ({
                         ...prev,
                         currentPage: page,
                         offset: (page - 1) * prev.maxItems,

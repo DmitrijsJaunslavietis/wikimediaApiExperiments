@@ -42,10 +42,6 @@ save fetched births array to store
 
 For working with wikipedia api RTK query were used.
 
-## Tests
-
-Main functionality are covered with tests using vitest library
-
 ## Additional
 
 Added husky precommit hook to run staged files prettier and lint check/fix

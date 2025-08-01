@@ -1,3 +1,4 @@
+import { Button } from './Button';
 import './components.scss';
 
 interface PaginationProps {
@@ -24,21 +25,21 @@ export const Pagination = ({ ...props }: PaginationProps) => {
             )}
             {totalItems > maxItems && (
                 <div className="pagination-controls">
-                    <button
+                    <Button
                         disabled={currentPage === 1}
                         onClick={() => onPageChange(currentPage - 1)}
                     >
                         Previous
-                    </button>
+                    </Button>
                     <span>
                         Page {currentPage} of {totalPages}
                     </span>
-                    <button
+                    <Button
                         disabled={currentPage === totalPages}
                         onClick={() => onPageChange(currentPage + 1)}
                     >
                         Next
-                    </button>
+                    </Button>
                 </div>
             )}
         </div>

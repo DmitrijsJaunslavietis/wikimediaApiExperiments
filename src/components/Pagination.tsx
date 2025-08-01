@@ -19,7 +19,7 @@ export const Pagination = ({ ...props }: PaginationProps) => {
     return (
         <div className="pagination">
             {totalItems > 0 && (
-                <div>
+                <div className='pagination-items-info'>
                     Showing {startItem} to {endItem} of {totalItems} items
                 </div>
             )}

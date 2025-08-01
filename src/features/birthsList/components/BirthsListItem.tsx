@@ -7,7 +7,7 @@ interface BirthsListItemProps {
 export const BirthsListItem = ({ item }: BirthsListItemProps) => {
     return (
         <li>
-            <h3>
+            <h3 className="births-list-item">
                 {item.text} {item.year}
             </h3>
         </li>

@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from "../../../app/hooks";
 import { selectBirthsList, setBirthsList } from "../components/birthsListSlice";
 import { useLazyFetchBirthsListQuery } from "../../../app/api";
 import dayjs from "dayjs";
+import ReactModal from "react-modal";
 
 export const BirthsListPage = () => {
     const [fetchBirthsList, { data, isFetching, isError }] =
@@ -20,18 +21,18 @@ export const BirthsListPage = () => {
         sortBy: "year",
         sortOrder: "asc",
     });
+    const [modalIsOpen, setModalIsOpen] = useState(false);
     const dispatch = useAppDispatch();
     const births = useAppSelector(selectBirthsList);
 
     const fetchListHandler = () => {
         const month = dayjs().format("MM");
         const day = dayjs().format("DD");
-        fetchBirthsList({ month, day }, true);
+        fetchBirthsList({ month, day });
     };
 
     useEffect(() => {
-        if (!data) return;
-        if (data.length === 0) return;
+        if (!data || data.length === 0) return;
         dispatch(setBirthsList(data));
         setPagination(prev => ({
             ...prev,
@@ -41,16 +42,14 @@ export const BirthsListPage = () => {
         }));
     }, [data, dispatch]);
 
+    useEffect(() => {
+        if (isError) {
+            setModalIsOpen(true);
+        }
+    }, [isError]);
+
     if (isFetching) {
         return <div>Loading...</div>;
-    }
-    if (isError) {
-        return (
-            <div>
-                Error fetching data{" "}
-                <button onClick={fetchListHandler}>Retry</button>
-            </div>
-        );
     }
 
     return (
@@ -68,10 +67,10 @@ export const BirthsListPage = () => {
                     }));
                 }}
             >
-                Sort by year order:{" "}
-                {sorter.sortOrder === "asc" ? "Descending" : "Ascending"}
+                Sort by year:{" "}
+                {sorter.sortOrder === "desc" ? "Descending" : "Ascending"}
             </button>
-            <button onClick={fetchListHandler}>Fetch born today list</button>
+            <button onClick={fetchListHandler}>Born today</button>
             {births
                 .filter(item => item.year > 0)
                 .sort((a, b) => {
@@ -106,6 +105,25 @@ export const BirthsListPage = () => {
                 maxItems={pagination.maxItems}
                 totalItems={pagination.totalItems}
             />
+            <ReactModal
+                isOpen={modalIsOpen}
+                onRequestClose={() => setModalIsOpen(false)}
+                style={{
+                    content: {
+                        top: "50%",
+                        left: "50%",
+                        right: "auto",
+                        bottom: "auto",
+                        marginRight: "-50%",
+                        transform: "translate(-50%, -50%)",
+                    },
+                }}
+            >
+                <h2 style={{ color: "black" }}>Error!</h2>
+                <p style={{ color: "black" }}>
+                    An error occurred while fetching the data.
+                </p>
+            </ReactModal>
         </>
     );
 };

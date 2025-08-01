@@ -1,4 +1,4 @@
-import "./App.css";
+import "./App.scss";
 import { BirthsListPage } from "./features/birthsList/pages/BirthsListPage";
 
 function App() {

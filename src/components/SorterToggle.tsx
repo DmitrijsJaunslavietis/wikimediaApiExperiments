@@ -1,3 +1,4 @@
+import { Button } from "./Button";
 import type { Sorter } from "./sorter.types";
 
 interface SorterProps {
@@ -7,8 +8,8 @@ interface SorterProps {
 
 export const SorterToggle = ({ sorter, onClick }: SorterProps) => {
     return (
-        <button onClick={onClick}>
+        <Button onClick={onClick}>
             {sorter.sortOrder === "desc" ? "Descending" : "Ascending"}
-        </button>
+        </Button>
     );
 };

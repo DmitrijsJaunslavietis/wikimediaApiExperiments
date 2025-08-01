@@ -5,6 +5,8 @@ import { useLazyFetchBirthsListQuery } from "../../../app/api";
 import dayjs from "dayjs";
 import { BirthsList } from "../components/BirthsList";
 import { Modal } from "../../../components/Modal";
+import { Loading } from "../../../components/Loading";
+import { Button } from "../../../components/Button";
 
 export const BirthsListPage = () => {
     const [fetchBirthsList, { data, isFetching, isError }] =
@@ -31,21 +33,19 @@ export const BirthsListPage = () => {
     }, [isError]);
 
     if (isFetching) {
-        return <div>Loading...</div>;
+        return <Loading />;
     }
 
     return (
         <>
-            <button onClick={fetchListHandler}>Born today</button>
+            <Button onClick={fetchListHandler}>Born today</Button>
             <BirthsList />
             <Modal
                 isOpen={modalIsOpen}
                 onRequestClose={() => setModalIsOpen(false)}
             >
                 <h2>Error!</h2>
-                <p>
-                    An error occurred while fetching the data.
-                </p>
+                <p>An error occurred while fetching the data.</p>
             </Modal>
         </>
     );

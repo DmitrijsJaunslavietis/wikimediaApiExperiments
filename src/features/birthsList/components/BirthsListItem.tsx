@@ -6,10 +6,10 @@ interface BirthsListItemProps {
 
 export const BirthsListItem = ({ item }: BirthsListItemProps) => {
     return (
-        <div>
+        <li>
             <h3>
                 {item.text} {item.year}
             </h3>
-        </div>
+        </li>
     );
 };

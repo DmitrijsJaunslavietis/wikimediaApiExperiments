@@ -29,13 +29,21 @@ export const BirthsList = () => {
         }));
     }, [births]);
 
+    useEffect(() => {
+        scrollTo({
+            top: 0,
+            left: 0,
+            behavior: "smooth",
+        });
+    }, [pagination]);
+
     return (
         <>
             {births.length === 0 ? (
                 <div>No data available</div>
             ) : (
                 <>
-                    <h2>Who was born today</h2>
+                    <h2>Who were born today</h2>
                     <SorterToggle
                         sorter={sorter}
                         onClick={() => {
@@ -53,23 +61,25 @@ export const BirthsList = () => {
                     />
                 </>
             )}
-            {births
-                .filter(item => item.year > 0)
-                .sort((a, b) => {
-                    if (sorter.sortBy === "year") {
-                        return sorter.sortOrder === "asc"
-                            ? a.year - b.year
-                            : b.year - a.year;
-                    }
-                    return 0;
-                })
-                .slice(
-                    pagination.offset,
-                    pagination.offset + pagination.maxItems
-                )
-                .map(item => (
-                    <BirthsListItem key={item.text} item={item} />
-                ))}
+            <ul className="births-list">
+                {births
+                    .filter(item => item.year > 0)
+                    .sort((a, b) => {
+                        if (sorter.sortBy === "year") {
+                            return sorter.sortOrder === "asc"
+                                ? a.year - b.year
+                                : b.year - a.year;
+                        }
+                        return 0;
+                    })
+                    .slice(
+                        pagination.offset,
+                        pagination.offset + pagination.maxItems
+                    )
+                    .map(item => (
+                        <BirthsListItem key={item.text} item={item} />
+                    ))}
+            </ul>
             <Pagination
                 currentPage={pagination.currentPage}
                 onPageChange={page =>

@@ -1,3 +1,5 @@
+import './components.scss';
+
 interface PaginationProps {
     currentPage: number;
     onPageChange: (page: number) => void;
@@ -16,9 +18,9 @@ export const Pagination = ({ ...props }: PaginationProps) => {
     return (
         <div className="pagination">
             {totalItems > 0 && (
-                <span>
+                <div>
                     Showing {startItem} to {endItem} of {totalItems} items
-                </span>
+                </div>
             )}
             {totalItems > maxItems && (
                 <div className="pagination-controls">

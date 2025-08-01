@@ -5,11 +5,7 @@ import { BirthsListPage } from "./features/birthsList/pages/BirthsListPage";
 ReactModal.setAppElement("#root");
 
 function App() {
-    return (
-        <>
-            <BirthsListPage />
-        </>
-    );
+    return <BirthsListPage />;
 }
 
 export default App;

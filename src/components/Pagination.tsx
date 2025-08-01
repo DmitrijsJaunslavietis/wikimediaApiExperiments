@@ -15,26 +15,30 @@ export const Pagination = ({ ...props }: PaginationProps) => {
 
     return (
         <div className="pagination">
-            <span>
-                Showing {startItem} to {endItem} of {totalItems} items
-            </span>
-            <div className="pagination-controls">
-                <button
-                    disabled={currentPage === 1}
-                    onClick={() => onPageChange(currentPage - 1)}
-                >
-                    Previous
-                </button>
+            {totalItems > 0 && (
                 <span>
-                    Page {currentPage} of {totalPages}
+                    Showing {startItem} to {endItem} of {totalItems} items
                 </span>
-                <button
-                    disabled={currentPage === totalPages}
-                    onClick={() => onPageChange(currentPage + 1)}
-                >
-                    Next
-                </button>
-            </div>
+            )}
+            {totalItems > maxItems && (
+                <div className="pagination-controls">
+                    <button
+                        disabled={currentPage === 1}
+                        onClick={() => onPageChange(currentPage - 1)}
+                    >
+                        Previous
+                    </button>
+                    <span>
+                        Page {currentPage} of {totalPages}
+                    </span>
+                    <button
+                        disabled={currentPage === totalPages}
+                        onClick={() => onPageChange(currentPage + 1)}
+                    >
+                        Next
+                    </button>
+                </div>
+            )}
         </div>
     );
 };

@@ -4,8 +4,9 @@ Wikipedia "who were born today" list
 
 ## Installation
 
-1. in project root execute command `yarn` to install dependencies
-2. then to start the local dev environment execute command `yarn dev`
+1. create `.env` file from `.env.example` and specify API.
+2. in project root execute command `yarn` to install dependencies
+3. then to start the local dev environment execute command `yarn dev`
    Project will start in your default browser with port `5173`
 
 - To execute tests - execute command `yarn test`
